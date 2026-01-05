@@ -10,7 +10,7 @@ from preprocessing import load_and_preprocess
 
 # ---------- PATHS ----------
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(BASE_DIR, "data", "raw", "final_dataset_utf8.csv")
+DATA_PATH = os.path.join(BASE_DIR, "data", "raw", "reduced_dataset.csv")
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 os.makedirs(MODEL_DIR, exist_ok=True)
 
@@ -35,9 +35,7 @@ X_tfidf = tfidf.fit_transform(X)
 
 pickle.dump(tfidf, open(os.path.join(MODEL_DIR, "tfidf_vectorizer.pkl"), "wb"))
 
-# =====================================================
 # CATEGORY MODEL
-# =====================================================
 y_category = df["category_label"]
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -56,9 +54,7 @@ y_pred = category_model.predict(X_test)
 pickle.dump(category_model, open(os.path.join(MODEL_DIR, "category_model.pkl"), "wb"))
 pickle.dump(category_encoder, open(os.path.join(MODEL_DIR, "category_encoder.pkl"), "wb"))
 
-# =====================================================
 # PRIORITY MODEL
-# =====================================================
 y_priority = df["priority_label"]
 
 Xp_train, Xp_test, yp_train, yp_test = train_test_split(
@@ -71,4 +67,4 @@ priority_model.fit(Xp_train, yp_train)
 pickle.dump(priority_model, open(os.path.join(MODEL_DIR, "priority_model.pkl"), "wb"))
 pickle.dump(priority_encoder, open(os.path.join(MODEL_DIR, "priority_encoder.pkl"), "wb"))
 
-print("✅ Training complete for category and priority models.")
+print("Training complete for category and priority models.")

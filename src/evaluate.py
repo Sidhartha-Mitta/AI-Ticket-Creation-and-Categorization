@@ -19,7 +19,6 @@ X = df["clean_text"]
 y_category = df["category_label"]
 y_priority = df["priority_label"]
 
-# ---------- LOAD MODELS ----------
 tfidf = pickle.load(open(os.path.join(MODEL_DIR, "tfidf_vectorizer.pkl"), "rb"))
 
 category_model = pickle.load(open(os.path.join(MODEL_DIR, "category_model.pkl"), "rb"))
@@ -28,13 +27,10 @@ category_encoder = pickle.load(open(os.path.join(MODEL_DIR, "category_encoder.pk
 priority_model = pickle.load(open(os.path.join(MODEL_DIR, "priority_model.pkl"), "rb"))
 priority_encoder = pickle.load(open(os.path.join(MODEL_DIR, "priority_encoder.pkl"), "rb"))
 
-# ---------- TRANSFORM TEXT ----------
 X_tfidf = tfidf.transform(X)
 
-# =====================================================
 # CATEGORY EVALUATION
-# =====================================================
-print("\n================ CATEGORY EVALUATION ================\n")
+print("\nCATEGORY EVALUATION\n")
 
 y_cat_pred = category_model.predict(X_tfidf)
 
@@ -51,10 +47,8 @@ print(
 print("Confusion Matrix:\n")
 print(confusion_matrix(y_category, y_cat_pred))
 
-# =====================================================
 # PRIORITY EVALUATION
-# =====================================================
-print("\n================ PRIORITY EVALUATION ================\n")
+print("\n PRIORITY EVALUATION \n")
 
 y_prio_pred = priority_model.predict(X_tfidf)
 
